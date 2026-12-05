@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Nova Strike — Space Shooter</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud">
+      <div class="hud-left">
+        <div class="hud-stat"><span class="hud-label">SCORE</span><span id="score-val">0</span></div>
+        <div class="hud-stat small"><span class="hud-label">BEST</span><span id="best-val">0</span></div>
+      </div>
+      <div class="hud-center">
+        <div id="wave-banner" class="hidden">WAVE 1</div>
+      </div>
+      <div class="hud-right">
+        <div id="lives" class="hud-stat"></div>
+        <button id="pause-btn" class="icon-btn" title="Pause (Esc)">❚❚</button>
+      </div>
+    </div>
+
+    <div id="powerup-bar"></div>
+
+    <!-- Start screen -->
+    <div id="start-screen" class="overlay">
+      <div class="panel">
+        <h1>NOVA <span>STRIKE</span></h1>
+        <p class="tag">a top-down space shooter</p>
+
+        <div class="howto">
+          <div class="howto-col">
+            <h3>Move</h3>
+            <p>Arrow keys / WASD<br/>or move your mouse / finger</p>
+          </div>
+          <div class="howto-col">
+            <h3>Fire</h3>
+            <p>Space, or hold mouse / touch</p>
+          </div>
+          <div class="howto-col">
+            <h3>Pause</h3>
+            <p>Esc or P</p>
+          </div>
+        </div>
+
+        <div class="powerup-legend">
+          <div class="legend-item"><span class="dot multi"></span>Multi-Shot</div>
+          <div class="legend-item"><span class="dot shield"></span>Shield</div>
+          <div class="legend-item"><span class="dot speed"></span>Speed</div>
+        </div>
+
+        <button id="start-btn" class="big-btn">Launch</button>
+
+        <div id="start-highscores" class="highscore-list"></div>
+      </div>
+    </div>
+
+    <!-- Pause menu -->
+    <div id="pause-screen" class="overlay hidden">
+      <div class="panel">
+        <h2>Paused</h2>
+        <button id="resume-btn" class="big-btn">Resume</button>
+        <button id="restart-btn" class="big-btn ghost">Restart</button>
+        <button id="mute-btn" class="big-btn ghost">Sound: On</button>
+      </div>
+    </div>
+
+    <!-- Game over -->
+    <div id="gameover-screen" class="overlay hidden">
+      <div class="panel">
+        <h2>Ship Lost</h2>
+        <p id="final-score">Score: 0</p>
+        <p id="new-best" class="hidden new-best-text">New Best!</p>
+
+        <div id="name-entry" class="hidden">
+          <input id="name-input" maxlength="12" placeholder="YOUR NAME" autocomplete="off" />
+          <button id="submit-name-btn" class="big-btn">Save Score</button>
+        </div>
+
+        <div id="gameover-highscores" class="highscore-list"></div>
+
+        <button id="retry-btn" class="big-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+<script src="game.js"></script>
+</body>
+</html>
